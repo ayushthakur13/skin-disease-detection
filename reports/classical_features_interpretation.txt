@@ -1,0 +1,37 @@
+Classical Feature Extraction Results
+
+Dataset: HAM10000 and SD-198 (100 samples each, 200 total feature vectors)
+
+Extracted Features:
+1. GLCM Texture Features (4):
+   - Contrast: Measures local intensity variations
+   - Homogeneity: Measures uniformity of texture
+   - Energy: Measures uniformity of gray-level distribution
+   - Correlation: Measures linear dependencies
+
+2. Color Histogram Features (24):
+   - 8 bins × 3 channels (R, G, B)
+   - Normalized histogram values
+
+3. Shape Features (3):
+   - Area: Number of pixels in largest connected component
+   - Perimeter: Boundary length of largest component
+   - Circularity: 4π×area/perimeter²
+
+Generated Files:
+- data/features_classical.csv (200 feature vectors: 100 HAM10000 + 100 SD-198)
+- reports/figures/classical_features/glcm_contrast_boxplot.png
+- reports/figures/classical_features/energy_vs_homogeneity_scatter.png
+
+Feature Analysis:
+
+Most Discriminative Features:
+1. GLCM Contrast: Shows significant variation across classes, indicating different lesion textures
+2. GLCM Homogeneity: Provides complementary texture information to contrast
+3. Color Histogram: Captures lesion pigmentation patterns and color distribution
+4. Shape Features: Area and circularity help distinguish lesion morphology
+
+Key Observations:
+- GLCM contrast varies substantially between lesion types, making it highly discriminative for texture-based classification.
+- Energy vs homogeneity scatter plot reveals distinct clusters for different lesion categories, suggesting these features capture complementary texture properties.
+- Color histogram features provide additional discriminative power by capturing pigmentation patterns unique to different skin conditions.

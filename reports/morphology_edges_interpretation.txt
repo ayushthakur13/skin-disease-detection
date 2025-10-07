@@ -1,0 +1,55 @@
+Morphological Operations & Edge Detection Results
+
+Dataset: HAM10000 and SD-198 (10 processed samples each)
+
+Analysis Pipeline:
+1. Load processed grayscale images (224x224)
+2. Apply morphological operations: dilation, erosion, opening, closing
+3. Apply edge detection: Canny and Sobel filters
+4. Create edge overlays on original images
+5. Generate comprehensive comparison grids
+
+Morphological Operations Effects:
+
+Dilation:
+- Expands bright regions and fills small holes
+- Useful for connecting fragmented lesion boundaries
+- May over-expand lesion areas
+
+Erosion:
+- Shrinks bright regions and removes small noise
+- Useful for removing isolated pixels and noise
+- May under-represent lesion boundaries
+
+Opening (Erosion + Dilation):
+- Removes noise while preserving main structures
+- Effective for cleaning up lesion boundaries
+- Reduces small artifacts without major shape changes
+
+Closing (Dilation + Erosion):
+- Fills gaps and connects nearby regions
+- Useful for completing incomplete lesion boundaries
+- Helps unify fragmented lesion regions
+
+Edge Detection Results:
+
+Canny Edge Detection:
+- Provides clean, thin edge maps
+- Good for precise boundary detection
+- Red overlay shows clear lesion contours
+
+Sobel Edge Detection:
+- Captures gradient-based edges
+- More sensitive to texture changes
+- Green overlay highlights subtle boundaries
+
+Key Observations:
+
+Morphological operations help refine lesion borders by:
+1. Opening removes noise artifacts while preserving main lesion structure, creating cleaner boundaries for segmentation.
+2. Closing fills gaps in lesion boundaries, enabling more complete and connected lesion regions for accurate diagnosis.
+3. Combined with edge detection, these operations provide robust preprocessing for automated lesion analysis and classification.
+
+Generated Files:
+- reports/figures/morphology_edges/HAM10000_morphology_edges.png
+- reports/figures/morphology_edges/SD-198_morphology_edges.png

@@ -1,0 +1,13 @@
+{
+  "dataset": "HAM10000",
+  "exists": true,
+  "ext_counts": {
+    ".csv": 5,
+    ".jpg": 10015
+  },
+  "metadata_hashes": {
+    "HAM10000_metadata.csv": "06aee5e603d313ba69de38263053c792a1dff030eb9c44a96ceb477ceefb99a5"
+  },
+  "num_files": 10020,
+  "root": "E:\\VS Code\\Projects\\Skin Disease Detection\\data\\raw\\HAM10000"
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "SD-198",
+  "exists": true,
+  "ext_counts": {
+    ".db": 198,
+    ".exe": 1,
+    ".jpg": 6584,
+    ".txt": 3
+  },
+  "metadata_hashes": {},
+  "num_files": 6786,
+  "root": "E:\\VS Code\\Projects\\Skin Disease Detection\\data\\raw\\SD-198"
+}

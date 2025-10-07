@@ -1,0 +1,34 @@
+Frequency Domain Analysis Results
+
+Dataset: HAM10000 and SD-198 (5 samples each)
+
+Analysis Pipeline:
+1. Convert images to grayscale and normalize to [0,1]
+2. Compute 2D FFT and shift to center low frequencies
+3. Apply low-pass filter (cutoff=0.3) for smoothing
+4. Apply high-pass filter (cutoff=0.1) for edge enhancement
+5. Reconstruct images via inverse FFT
+
+Key Observations:
+
+Low-Pass Filter Effects:
+- Reduces high-frequency noise and fine details
+- Creates smoother, more uniform appearance
+- Useful for noise reduction in skin lesion images
+- May blur important diagnostic features like lesion borders
+
+High-Pass Filter Effects:
+- Enhances edges and sharp transitions
+- Emphasizes fine details and textures
+- Useful for highlighting lesion boundaries and skin patterns
+- May amplify noise but improves edge definition
+
+Clinical Relevance:
+- Low-pass filtering can help reduce acquisition artifacts
+- High-pass filtering aids in boundary detection for lesion segmentation
+- Combined approach could improve automated diagnosis accuracy
+- Frequency analysis reveals image quality and preprocessing needs
+
+Generated Files:
+- reports/figures/frequency_domain/HAM10000_frequency_analysis.png
+- reports/figures/frequency_domain/SD-198_frequency_analysis.png
