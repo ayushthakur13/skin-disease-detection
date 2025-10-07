@@ -1,0 +1,14 @@
+venv/
+.data/
+data/raw/
+logs/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+.cache/
+reports/figures/*.tmp
