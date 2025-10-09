@@ -1,0 +1,20 @@
+{
+  "start_time": "2025-10-09T21:12:12.301614",
+  "experiments": {
+    "classical": true,
+    "deep_learning": true,
+    "feature_fusion": true,
+    "domain_adaptation": true,
+    "cross_dataset": true,
+    "gradcam": true,
+    "embeddings": true,
+    "visualization": true
+  },
+  "summary": {
+    "total_experiments": 8,
+    "successful_experiments": 8,
+    "failed_experiments": 0,
+    "success_rate": 100.0
+  },
+  "end_time": "2025-10-09T21:15:12.168485"
+}

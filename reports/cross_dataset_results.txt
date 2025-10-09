@@ -1,0 +1,99 @@
+Cross-Dataset Evaluation Results
+========================================
+
+Source Dataset: HAM10000
+Target Dataset: SD-198
+Source Model Path: models\resnet50_ham10000.pth
+Target Dataset Path: data\processed\SD-198
+
+Model Information:
+  Source Classes: 7
+  Target Classes: 68
+
+Evaluation Results:
+  Accuracy: 0.0000 (0/100)
+  Mean Confidence: 0.1687
+  Samples Evaluated: 100
+
+Class Distribution in Target Dataset:
+  Acne_Vulgaris: 1 samples
+  Actinic_solar_Damage(Cutis_Rhomboidalis_Nuchae): 1 samples
+  Actinic_solar_Damage(Pigmentation): 3 samples
+  Actinic_solar_Damage(Telangiectasia): 2 samples
+  Angioma: 2 samples
+  Angular_Cheilitis: 2 samples
+  Apocrine_Hydrocystoma: 1 samples
+  Basal_Cell_Carcinoma: 3 samples
+  Beau's_Lines: 3 samples
+  Benign_Keratosis: 1 samples
+  Bowen's_Disease: 1 samples
+  Candidiasis: 1 samples
+  Compound_Nevus: 1 samples
+  Congenital_Nevus: 3 samples
+  Cutanea_Larva_Migrans: 1 samples
+  Dermatofibroma: 1 samples
+  Desquamation: 1 samples
+  Disseminated_Actinic_Porokeratosis: 1 samples
+  Drug_Eruption: 1 samples
+  Dry_Skin_Eczema: 3 samples
+  Dyshidrosiform_Eczema: 1 samples
+  Dysplastic_Nevus: 2 samples
+  Eczema: 2 samples
+  Erythema_Craquele: 2 samples
+  Factitial_Dermatitis: 4 samples
+  Fibroma: 1 samples
+  Fibroma_Molle: 1 samples
+  Herpes_Zoster: 1 samples
+  Hidradenitis_Suppurativa: 1 samples
+  Histiocytosis_X: 1 samples
+  Ichthyosis: 2 samples
+  Impetigo: 1 samples
+  Infantile_Atopic_Dermatitis: 1 samples
+  Inverse_Psoriasis: 1 samples
+  Keloid: 3 samples
+  Leukonychia: 2 samples
+  Lichen_Planus: 1 samples
+  Lymphangioma_Circumscriptum: 1 samples
+  Lymphocytic_Infiltrate_of_Jessner: 1 samples
+  Malignant_Melanoma: 1 samples
+  Nail_Psoriasis: 1 samples
+  Nevus_Sebaceous_of_Jadassohn: 1 samples
+  Nevus_Spilus: 1 samples
+  Onychogryphosis: 1 samples
+  Onycholysis: 1 samples
+  Onychomycosis: 1 samples
+  Onychoschizia: 1 samples
+  Pitted_Keratolysis: 1 samples
+  Pityrosporum_Folliculitis: 2 samples
+  Psoriasis: 2 samples
+  Pustular_Psoriasis: 1 samples
+  Pyogenic_Granuloma: 1 samples
+  Radiodermatitis: 1 samples
+  Rhinophyma: 2 samples
+  Rosacea: 1 samples
+  Scar: 2 samples
+  Sebaceous_Gland_Hyperplasia: 1 samples
+  Seborrheic_Dermatitis: 1 samples
+  Seborrheic_Keratosis: 1 samples
+  Skin_Tag: 1 samples
+  Stasis_Edema: 3 samples
+  Stasis_Ulcer: 1 samples
+  Steroid_Striae: 1 samples
+  Striae: 2 samples
+  Syringoma: 1 samples
+  Tinea_Corporis: 2 samples
+  Tinea_Manus: 2 samples
+  Tinea_Versicolor: 1 samples
+
+Prediction Statistics:
+  Predicted as Acne_Vulgaris: 42 samples
+  Predicted as Actinic_solar_Damage(Pigmentation): 27 samples
+  Predicted as Actinic_solar_Damage(Telangiectasia): 5 samples
+  Predicted as Apocrine_Hydrocystoma: 26 samples
+
+Confidence Statistics:
+  Mean: 0.1687
+  Std: 0.0084
+  Min: 0.1549
+  Max: 0.2027
+  Median: 0.1673

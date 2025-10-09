@@ -1,0 +1,19 @@
+ResNet50 Training Log - HAM10000
+==================================================
+
+Dataset: HAM10000
+Total samples: 20
+Number of classes: 1
+Training epochs: 3
+Batch size: 16
+Learning rate: 0.0001
+Device: cpu
+Quick run: True
+
+Training History:
+Epoch  1: Train Loss: 0.0000, Train Acc: 1.0000, Val Loss: 0.0000, Val Acc: 1.0000
+Epoch  2: Train Loss: 0.0000, Train Acc: 1.0000, Val Loss: 0.0000, Val Acc: 1.0000
+Epoch  3: Train Loss: 0.0000, Train Acc: 1.0000, Val Loss: 0.0000, Val Acc: 1.0000
+
+Best Validation Accuracy: 1.0000
+Test Accuracy: 1.0000

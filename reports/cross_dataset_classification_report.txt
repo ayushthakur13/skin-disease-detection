@@ -1,0 +1,82 @@
+Cross-Dataset Classification Report: HAM10000 -> SD-198
+=======================================================
+
+                                                 precision    recall  f1-score   support
+
+                                  Acne_Vulgaris       0.00      0.00      0.00       1.0
+Actinic_solar_Damage(Cutis_Rhomboidalis_Nuchae)       0.00      0.00      0.00       1.0
+             Actinic_solar_Damage(Pigmentation)       0.00      0.00      0.00       3.0
+           Actinic_solar_Damage(Telangiectasia)       0.00      0.00      0.00       2.0
+                                        Angioma       0.00      0.00      0.00       2.0
+                              Angular_Cheilitis       0.00      0.00      0.00       2.0
+                          Apocrine_Hydrocystoma       0.00      0.00      0.00       1.0
+                           Basal_Cell_Carcinoma       0.00      0.00      0.00       3.0
+                                   Beau's_Lines       0.00      0.00      0.00       3.0
+                               Benign_Keratosis       0.00      0.00      0.00       1.0
+                                Bowen's_Disease       0.00      0.00      0.00       1.0
+                                    Candidiasis       0.00      0.00      0.00       1.0
+                                 Compound_Nevus       0.00      0.00      0.00       1.0
+                               Congenital_Nevus       0.00      0.00      0.00       3.0
+                          Cutanea_Larva_Migrans       0.00      0.00      0.00       1.0
+                                 Dermatofibroma       0.00      0.00      0.00       1.0
+                                   Desquamation       0.00      0.00      0.00       1.0
+             Disseminated_Actinic_Porokeratosis       0.00      0.00      0.00       1.0
+                                  Drug_Eruption       0.00      0.00      0.00       1.0
+                                Dry_Skin_Eczema       0.00      0.00      0.00       3.0
+                          Dyshidrosiform_Eczema       0.00      0.00      0.00       1.0
+                               Dysplastic_Nevus       0.00      0.00      0.00       2.0
+                                         Eczema       0.00      0.00      0.00       2.0
+                              Erythema_Craquele       0.00      0.00      0.00       2.0
+                           Factitial_Dermatitis       0.00      0.00      0.00       4.0
+                                        Fibroma       0.00      0.00      0.00       1.0
+                                  Fibroma_Molle       0.00      0.00      0.00       1.0
+                                  Herpes_Zoster       0.00      0.00      0.00       1.0
+                       Hidradenitis_Suppurativa       0.00      0.00      0.00       1.0
+                                Histiocytosis_X       0.00      0.00      0.00       1.0
+                                     Ichthyosis       0.00      0.00      0.00       2.0
+                                       Impetigo       0.00      0.00      0.00       1.0
+                    Infantile_Atopic_Dermatitis       0.00      0.00      0.00       1.0
+                              Inverse_Psoriasis       0.00      0.00      0.00       1.0
+                                         Keloid       0.00      0.00      0.00       3.0
+                                    Leukonychia       0.00      0.00      0.00       2.0
+                                  Lichen_Planus       0.00      0.00      0.00       1.0
+                    Lymphangioma_Circumscriptum       0.00      0.00      0.00       1.0
+              Lymphocytic_Infiltrate_of_Jessner       0.00      0.00      0.00       1.0
+                             Malignant_Melanoma       0.00      0.00      0.00       1.0
+                                 Nail_Psoriasis       0.00      0.00      0.00       1.0
+                   Nevus_Sebaceous_of_Jadassohn       0.00      0.00      0.00       1.0
+                                   Nevus_Spilus       0.00      0.00      0.00       1.0
+                                Onychogryphosis       0.00      0.00      0.00       1.0
+                                    Onycholysis       0.00      0.00      0.00       1.0
+                                  Onychomycosis       0.00      0.00      0.00       1.0
+                                  Onychoschizia       0.00      0.00      0.00       1.0
+                             Pitted_Keratolysis       0.00      0.00      0.00       1.0
+                      Pityrosporum_Folliculitis       0.00      0.00      0.00       2.0
+                                      Psoriasis       0.00      0.00      0.00       2.0
+                             Pustular_Psoriasis       0.00      0.00      0.00       1.0
+                             Pyogenic_Granuloma       0.00      0.00      0.00       1.0
+                                Radiodermatitis       0.00      0.00      0.00       1.0
+                                     Rhinophyma       0.00      0.00      0.00       2.0
+                                        Rosacea       0.00      0.00      0.00       1.0
+                                           Scar       0.00      0.00      0.00       2.0
+                    Sebaceous_Gland_Hyperplasia       0.00      0.00      0.00       1.0
+                          Seborrheic_Dermatitis       0.00      0.00      0.00       1.0
+                           Seborrheic_Keratosis       0.00      0.00      0.00       1.0
+                                       Skin_Tag       0.00      0.00      0.00       1.0
+                                   Stasis_Edema       0.00      0.00      0.00       3.0
+                                   Stasis_Ulcer       0.00      0.00      0.00       1.0
+                                 Steroid_Striae       0.00      0.00      0.00       1.0
+                                         Striae       0.00      0.00      0.00       2.0
+                                      Syringoma       0.00      0.00      0.00       1.0
+                                 Tinea_Corporis       0.00      0.00      0.00       2.0
+                                    Tinea_Manus       0.00      0.00      0.00       2.0
+                               Tinea_Versicolor       0.00      0.00      0.00       1.0
+
+                                       accuracy                           0.00     100.0
+                                      macro avg       0.00      0.00      0.00     100.0
+                                   weighted avg       0.00      0.00      0.00     100.0
+
+
+Overall Accuracy: 0.0000
+Macro F1-Score: 0.0000
+Weighted F1-Score: 0.0000

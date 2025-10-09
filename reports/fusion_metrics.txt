@@ -1,0 +1,13 @@
+Feature Fusion Model Results
+===========================
+
+Final Training Accuracy: 1.0000
+Final Validation Accuracy: 1.0000
+Best Validation Accuracy: 1.0000
+Test Accuracy: 1.0000
+
+Feature Dimensions:
+  Classical: 31
+  Deep (original): 2048
+  Deep (reduced): 100
+  Total fused: 131

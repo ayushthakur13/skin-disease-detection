@@ -1,0 +1,11 @@
+CORAL Domain Adaptation Results
+========================================
+
+Method: CORAL
+Source Dataset: HAM10000 (50 samples)
+Target Dataset: SD-198 (50 samples)
+Adaptation Epochs: 2
+Learning Rate: 0.0001
+Lambda CORAL: 1.0
+
+Target Domain Accuracy: 0.0200

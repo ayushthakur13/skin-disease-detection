@@ -1,0 +1,31 @@
+SVM Classification Report
+=========================
+
+                                    precision    recall  f1-score   support
+
+Actinic_solar_Damage(Pigmentation)       0.00      0.00      0.00         1
+                           Angioma       0.00      0.00      0.00         0
+              Basal_Cell_Carcinoma       0.00      0.00      0.00         1
+                      Beau's_Lines       0.00      0.00      0.00         1
+                  Congenital_Nevus       0.00      0.00      0.00         1
+                   Dry_Skin_Eczema       0.00      0.00      0.00         1
+                  Dysplastic_Nevus       0.00      0.00      0.00         1
+                            Eczema       0.00      0.00      0.00         0
+              Factitial_Dermatitis       0.00      0.00      0.00         1
+                        Ichthyosis       0.00      0.00      0.00         1
+                            Keloid       0.00      0.00      0.00         1
+         Pityrosporum_Folliculitis       0.00      0.00      0.00         0
+                      Stasis_Edema       0.00      0.00      0.00         1
+                            Striae       0.00      0.00      0.00         1
+                    Tinea_Corporis       0.00      0.00      0.00         0
+                       Tinea_Manus       0.00      0.00      0.00         0
+                          melanoma       1.00      0.95      0.97        20
+
+                          accuracy                           0.61        31
+                         macro avg       0.06      0.06      0.06        31
+                      weighted avg       0.65      0.61      0.63        31
+
+
+Overall Accuracy: 0.6129
+Macro F1-Score: 0.0573
+Weighted F1-Score: 0.6286

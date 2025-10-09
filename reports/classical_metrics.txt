@@ -1,0 +1,15 @@
+Classical Models Performance Summary
+=====================================
+
+RandomForest:
+  Accuracy: 0.6129
+  Precision: 0.0516
+  Recall: 0.0594
+  F1-Score: 0.0552
+
+SVM:
+  Accuracy: 0.6129
+  Precision: 0.0588
+  Recall: 0.0559
+  F1-Score: 0.0573
+
