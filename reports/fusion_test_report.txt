@@ -1,15 +1,33 @@
 Feature Fusion Test Classification Report
 =========================================
 
-               precision    recall  f1-score   support
+                                                 precision    recall  f1-score   support
 
-Acne_Vulgaris       1.00      1.00      1.00        20
+                                  Acne_Vulgaris       0.00      0.00      0.00         1
+Actinic_solar_Damage(Cutis_Rhomboidalis_Nuchae)       0.00      0.00      0.00         0
+             Actinic_solar_Damage(Pigmentation)       0.00      0.00      0.00         0
+           Actinic_solar_Damage(Telangiectasia)       0.00      0.00      0.00         0
+                                        Angioma       0.00      0.00      0.00         1
+                              Angular_Cheilitis       0.00      0.00      0.00         1
+                          Apocrine_Hydrocystoma       0.00      0.00      0.00         1
+                           Basal_Cell_Carcinoma       0.00      0.00      0.00         1
+                                   Beau's_Lines       0.00      0.00      0.00         1
+                                    Candidiasis       0.00      0.00      0.00         1
+                                 Compound_Nevus       0.00      0.00      0.00         1
+                               Congenital_Nevus       0.00      0.00      0.00         1
+                          Cutanea_Larva_Migrans       0.00      0.00      0.00         0
+                                 Dermatofibroma       0.00      0.00      0.00         0
+                                   Desquamation       0.00      0.00      0.00         0
+             Disseminated_Actinic_Porokeratosis       0.00      0.00      0.00         0
+                                Dry_Skin_Eczema       0.00      0.00      0.00         1
+                          Dyshidrosiform_Eczema       0.00      0.00      0.00         1
+                              Erythema_Craquele       0.91      0.50      0.65        20
 
-     accuracy                           1.00        20
-    macro avg       1.00      1.00      1.00        20
- weighted avg       1.00      1.00      1.00        20
+                                       accuracy                           0.32        31
+                                      macro avg       0.05      0.03      0.03        31
+                                   weighted avg       0.59      0.32      0.42        31
 
 
-Overall Accuracy: 1.0000
-Macro F1-Score: 1.0000
-Weighted F1-Score: 1.0000
+Overall Accuracy: 0.3226
+Macro F1-Score: 0.0340
+Weighted F1-Score: 0.4162

@@ -217,6 +217,24 @@ def train_fusion_model(
     print(f"Deep features shape: {deep_features.shape}")
     print(f"Labels shape: {labels.shape}")
     print(f"Label range: {labels.min()} to {labels.max()}")
+
+    # Ensure labels are integer indices starting from 0
+    labels = labels.astype(int)
+
+    # Filter out classes with fewer than 2 samples to allow stratified split
+    unique, counts = np.unique(labels, return_counts=True)
+    valid_classes = set([u for u, c in zip(unique, counts) if c >= 2])
+    if len(valid_classes) < len(unique):
+        print(f"Filtering classes with <2 samples for stratified split: keeping {len(valid_classes)}/{len(unique)} classes")
+    mask = np.array([lbl in valid_classes for lbl in labels])
+    classical_features = classical_features[mask]
+    deep_features = deep_features[mask]
+    labels = labels[mask]
+
+    # Re-map labels to contiguous range after filtering
+    remap = {old:i for i, old in enumerate(sorted(valid_classes))}
+    labels = np.array([remap[l] for l in labels], dtype=int)
+    print(f"After filtering: labels range {labels.min()}..{labels.max()} and {len(np.unique(labels))} classes")
     
     # Remap labels to be contiguous starting from 0
     unique_labels = np.unique(labels)
@@ -242,15 +260,21 @@ def train_fusion_model(
     
     print(f"Final feature dimensions: Classical={classical_features_scaled.shape[1]}, Deep={deep_features_reduced.shape[1]}")
     
-    # Split data
-    X_classical_train, X_classical_test, X_deep_train, X_deep_test, y_train, y_test = train_test_split(
-        classical_features_scaled, deep_features_reduced, labels,
-        test_size=0.2, random_state=42, stratify=labels
+    # Split data with safe stratification
+    def safe_stratify_split(X1, X2, y, test_size, seed):
+        # Use stratify if every class has at least 2 samples
+        uniq, cnt = np.unique(y, return_counts=True)
+        strat = y if np.min(cnt) >= 2 else None
+        return train_test_split(X1, X2, y, test_size=test_size, random_state=seed, stratify=strat)
+
+    # First split: train/test
+    X_classical_train, X_classical_test, X_deep_train, X_deep_test, y_train, y_test = safe_stratify_split(
+        classical_features_scaled, deep_features_reduced, labels, test_size=0.2, seed=42
     )
-    
-    X_classical_train, X_classical_val, X_deep_train, X_deep_val, y_train, y_val = train_test_split(
-        X_classical_train, X_deep_train, y_train,
-        test_size=0.2, random_state=42, stratify=y_train
+
+    # Second split: train/val (from train)
+    X_classical_train, X_classical_val, X_deep_train, X_deep_val, y_train, y_val = safe_stratify_split(
+        X_classical_train, X_deep_train, y_train, test_size=0.2, seed=42
     )
     
     print(f"Training samples: {len(X_classical_train)}")

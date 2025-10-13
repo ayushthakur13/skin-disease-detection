@@ -7,7 +7,6 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-from matplotlib.backends.backend_pdf import PdfPages
 import json
 import re
 from datetime import datetime
@@ -303,102 +302,7 @@ def generate_experiment_summary_table(results: Dict[str, Dict[str, float]], outp
     print(f"Experiment summary table saved to: {output_path}")
 
 
-def create_comprehensive_report_pdf(reports_dir: Path, output_path: Path) -> None:
-    """Create a comprehensive PDF report with all visualizations."""
-    figures_dir = reports_dir / "figures"
-    
-    with PdfPages(output_path) as pdf:
-        # Title page
-        fig, ax = plt.subplots(figsize=(8.5, 11))
-        ax.axis('off')
-        ax.text(0.5, 0.7, 'Skin Disease Classification', 
-                ha='center', va='center', fontsize=24, fontweight='bold')
-        ax.text(0.5, 0.6, 'Comprehensive Experiment Report', 
-                ha='center', va='center', fontsize=18)
-        ax.text(0.5, 0.5, f'Generated on: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}', 
-                ha='center', va='center', fontsize=12)
-        ax.text(0.5, 0.3, 'Phase 2: Advanced Modeling & Analysis', 
-                ha='center', va='center', fontsize=14, style='italic')
-        pdf.savefig(fig, bbox_inches='tight')
-        plt.close()
-        
-        # Performance comparison
-        results = parse_model_results(reports_dir)
-        if results:
-            fig, ax = plt.subplots(figsize=(10, 6))
-            models = list(results.keys())
-            accuracies = [results[model].get('accuracy', 0.0) for model in models]
-            
-            bars = ax.bar(models, accuracies, color=['skyblue', 'lightgreen', 'salmon', 'gold', 'plum', 'orange'][:len(models)])
-            for bar, acc in zip(bars, accuracies):
-                height = bar.get_height()
-                ax.text(bar.get_x() + bar.get_width()/2., height + 0.005,
-                       f'{acc:.3f}', ha='center', va='bottom', fontweight='bold')
-            
-            ax.set_title('Model Performance Comparison', fontsize=16, fontweight='bold')
-            ax.set_ylabel('Accuracy')
-            ax.set_xlabel('Models')
-            plt.xticks(rotation=45, ha='right')
-            ax.grid(axis='y', alpha=0.3)
-            plt.tight_layout()
-            pdf.savefig(fig, bbox_inches='tight')
-            plt.close()
-        
-        # Include available figures
-        figure_files = [
-            ("classical_results_chart.png", "Classical Models Results"),
-            ("deep_training_curves.png", "Deep Learning Training"),
-            ("fusion_training_curves.png", "Feature Fusion Training"),
-            ("cross_dataset_confusion.png", "Cross-Dataset Evaluation"),
-            ("embeddings/feature_comparison.png", "Feature Analysis"),
-            ("gradcam/gradcam_sample_01.png", "Grad-CAM Explanation"),
-        ]
-        
-        for filename, title in figure_files:
-            file_path = figures_dir / filename
-            if file_path.exists():
-                try:
-                    img = plt.imread(file_path)
-                    fig, ax = plt.subplots(figsize=(10, 8))
-                    ax.imshow(img)
-                    ax.set_title(title, fontsize=14, fontweight='bold')
-                    ax.axis('off')
-                    pdf.savefig(fig, bbox_inches='tight')
-                    plt.close()
-                except Exception as e:
-                    print(f"Could not include {filename}: {e}")
-        
-        # Summary statistics page
-        fig, ax = plt.subplots(figsize=(8.5, 11))
-        ax.axis('off')
-        ax.text(0.5, 0.9, 'Experiment Summary', ha='center', va='center', 
-                fontsize=20, fontweight='bold')
-        
-        summary_text = "\n".join([
-            "Models Implemented:",
-            "• Classical ML (RandomForest, SVM)",
-            "• Deep Learning (ResNet50)", 
-            "• Feature Fusion (MLP)",
-            "• Domain Adaptation (CORAL, AdaBN)",
-            "• Cross-dataset Evaluation",
-            "",
-            "Analysis Components:",
-            "• Feature Engineering & Selection",
-            "• Dimensionality Reduction (PCA, t-SNE)",
-            "• Model Explainability (Grad-CAM)",
-            "• Performance Comparison",
-            "",
-            f"Total Models Evaluated: {len(results) if results else 0}",
-            f"Report Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
-        ])
-        
-        ax.text(0.1, 0.7, summary_text, ha='left', va='top', fontsize=12, 
-               bbox=dict(boxstyle="round,pad=0.5", facecolor='lightgray', alpha=0.8))
-        
-        pdf.savefig(fig, bbox_inches='tight')
-        plt.close()
-    
-    print(f"Comprehensive PDF report saved to: {output_path}")
+# PDF generation removed per user request
 
 
 def main() -> int:
@@ -412,10 +316,7 @@ def main() -> int:
         "--output-dir", type=Path, default=Path("reports"),
         help="Output directory for visualizations"
     )
-    parser.add_argument(
-        "--create-pdf", action="store_true",
-        help="Create comprehensive PDF report"
-    )
+    # PDF generation disabled per user request (flag removed)
     
     args = parser.parse_args()
     
@@ -444,16 +345,8 @@ def main() -> int:
     # Generate experiment summary table
     generate_experiment_summary_table(results, figures_dir / "experiment_summary_table.png")
     
-    # Create comprehensive PDF report
-    if args.create_pdf:
-        pdf_path = args.output_dir / "phase2_comprehensive_report.pdf"
-        create_comprehensive_report_pdf(args.reports_dir, pdf_path)
-    
     print("\n=== Visualization Suite Complete ===")
     print(f"Generated visualizations in: {figures_dir}")
-    if args.create_pdf:
-        print(f"PDF report: {args.output_dir / 'phase2_comprehensive_report.pdf'}")
-    
     return 0
 
 

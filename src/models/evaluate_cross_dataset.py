@@ -82,14 +82,27 @@ def evaluate_cross_dataset(
     try:
         # Try to load the checkpoint and infer model structure
         checkpoint = torch.load(source_model_path, map_location=device)
-        
-        # Get number of classes from the model state dict
-        classifier_weight = checkpoint['model_state_dict']['classifier.weight']
-        num_source_classes = classifier_weight.shape[0]
-        
-        # Create model with source classes
+        state = checkpoint.get('model_state_dict', checkpoint)
+
+        # Infer number of classes from backbone.fc.*.weight if present
+        num_source_classes = None
+        for k, v in state.items():
+            if isinstance(v, torch.Tensor) and v.ndim == 2 and ('backbone.fc' in k) and k.endswith('weight'):
+                num_source_classes = v.shape[0]
+                break
+        if num_source_classes is None:
+            # Fallback: try classifier.weight
+            if 'classifier.weight' in state:
+                num_source_classes = state['classifier.weight'].shape[0]
+        if num_source_classes is None:
+            # Last resort: use 7 (HAM10000)
+            num_source_classes = 7
+
+        # Create model and load weights (allow non-strict in case of key name differences)
         model = ResNet50Classifier(num_classes=num_source_classes)
-        model.load_state_dict(checkpoint['model_state_dict'])
+        missing, unexpected = model.load_state_dict(state, strict=False)
+        if missing or unexpected:
+            print(f"Warning: load_state_dict non-strict. Missing: {len(missing)}, Unexpected: {len(unexpected)}")
         model = model.to(device)
         model.eval()
         

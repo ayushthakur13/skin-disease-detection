@@ -68,26 +68,34 @@ class SkinLesionDataset(Dataset):
                 self.label_names.append(label)
     
     def _infer_label_from_path(self, img_path: Path) -> str:
-        """Infer label from image path."""
+        """Infer label from image path using directory structure or filename hints."""
+        # Prefer parent directory as class label if it looks like a class folder
+        parent_name = img_path.parent.name.lower()
+        if parent_name not in {self.image_dir.name.lower(), 'images', 'imgs', 'img', 'train', 'val', 'valid', 'validation', 'test'}:
+            return img_path.parent.name
+
+        # Dataset-specific fallbacks
         if self.dataset_name == "HAM10000":
-            # For HAM10000, we'll use a simplified approach
-            # In practice, you'd load the actual metadata
-            return "melanoma"  # Default for quick-run
+            # Try to infer from filename conventions or higher-level parent
+            # Many processed layouts are: .../HAM10000/<class>/<image>.jpg
+            # If not available, try grandparent
+            if img_path.parent.parent != self.image_dir:
+                gp = img_path.parent.parent
+                if gp.is_dir() and gp.name.lower() not in {self.image_dir.name.lower(), 'images'}:
+                    return gp.name
+            # As a last resort, mark unknown
+            return "unknown"
         else:
-            # For SD-198, try to find original class directory
+            # For SD-198, try to find original class directory by matching filename in raw tree
             stem = img_path.stem.replace('_proc', '')
-            
-            # Search in raw data for original class
             project_root = img_path.parents[3] if len(img_path.parents) >= 3 else Path(".")
             raw_dir = project_root / "data" / "raw" / self.dataset_name / "images"
-            
             if raw_dir.exists():
                 for class_dir in raw_dir.iterdir():
                     if class_dir.is_dir():
                         for ext in ['.jpg', '.jpeg', '.png']:
                             if (class_dir / f"{stem}{ext}").exists():
                                 return class_dir.name
-            
             return "unknown"
     
     def __len__(self) -> int:

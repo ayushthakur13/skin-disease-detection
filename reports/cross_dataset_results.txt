@@ -11,8 +11,8 @@ Model Information:
   Target Classes: 68
 
 Evaluation Results:
-  Accuracy: 0.0000 (0/100)
-  Mean Confidence: 0.1687
+  Accuracy: 0.0500 (5/100)
+  Mean Confidence: 0.1695
   Samples Evaluated: 100
 
 Class Distribution in Target Dataset:
@@ -86,14 +86,14 @@ Class Distribution in Target Dataset:
   Tinea_Versicolor: 1 samples
 
 Prediction Statistics:
-  Predicted as Acne_Vulgaris: 42 samples
-  Predicted as Actinic_solar_Damage(Pigmentation): 27 samples
-  Predicted as Actinic_solar_Damage(Telangiectasia): 5 samples
-  Predicted as Apocrine_Hydrocystoma: 26 samples
+  Predicted as Actinic_solar_Damage(Pigmentation): 10 samples
+  Predicted as Actinic_solar_Damage(Telangiectasia): 69 samples
+  Predicted as Angioma: 9 samples
+  Predicted as Angular_Cheilitis: 12 samples
 
 Confidence Statistics:
-  Mean: 0.1687
-  Std: 0.0084
-  Min: 0.1549
-  Max: 0.2027
-  Median: 0.1673
+  Mean: 0.1695
+  Std: 0.0083
+  Min: 0.1552
+  Max: 0.1937
+  Median: 0.1690

@@ -3,13 +3,19 @@ ResNet50 Test Classification Report (HAM10000)
 
               precision    recall  f1-score   support
 
-    melanoma       1.00      1.00      1.00         2
+       akiec       0.53      0.50      0.52        16
+         bcc       0.71      0.69      0.70        36
+         bkl       0.68      0.63      0.65        73
+          df       0.00      0.00      0.00         5
+         mel       0.49      0.43      0.46        70
+          nv       0.87      0.92      0.89       387
+        vasc       0.78      0.88      0.82         8
 
-    accuracy                           1.00         2
-   macro avg       1.00      1.00      1.00         2
-weighted avg       1.00      1.00      1.00         2
+    accuracy                           0.79       595
+   macro avg       0.58      0.58      0.58       595
+weighted avg       0.78      0.79      0.78       595
 
 
-Overall Accuracy: 1.0000
-Macro F1-Score: 1.0000
-Weighted F1-Score: 1.0000
+Overall Accuracy: 0.7916
+Macro F1-Score: 0.5784
+Weighted F1-Score: 0.7831

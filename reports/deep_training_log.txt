@@ -2,18 +2,35 @@ ResNet50 Training Log - HAM10000
 ==================================================
 
 Dataset: HAM10000
-Total samples: 20
-Number of classes: 1
-Training epochs: 3
-Batch size: 16
+Total samples: 5944
+Number of classes: 7
+Training epochs: 20
+Batch size: 32
 Learning rate: 0.0001
 Device: cpu
-Quick run: True
+Quick run: False
 
 Training History:
-Epoch  1: Train Loss: 0.0000, Train Acc: 1.0000, Val Loss: 0.0000, Val Acc: 1.0000
-Epoch  2: Train Loss: 0.0000, Train Acc: 1.0000, Val Loss: 0.0000, Val Acc: 1.0000
-Epoch  3: Train Loss: 0.0000, Train Acc: 1.0000, Val Loss: 0.0000, Val Acc: 1.0000
+Epoch  1: Train Loss: 1.0409, Train Acc: 0.6715, Val Loss: 0.7976, Val Acc: 0.7407
+Epoch  2: Train Loss: 0.8894, Train Acc: 0.6930, Val Loss: 0.7358, Val Acc: 0.7525
+Epoch  3: Train Loss: 0.8515, Train Acc: 0.7009, Val Loss: 0.7084, Val Acc: 0.7542
+Epoch  4: Train Loss: 0.8046, Train Acc: 0.7104, Val Loss: 0.7100, Val Acc: 0.7508
+Epoch  5: Train Loss: 0.7869, Train Acc: 0.7144, Val Loss: 0.6814, Val Acc: 0.7643
+Epoch  6: Train Loss: 0.7322, Train Acc: 0.7344, Val Loss: 0.5941, Val Acc: 0.7879
+Epoch  7: Train Loss: 0.6197, Train Acc: 0.7775, Val Loss: 0.5541, Val Acc: 0.8030
+Epoch  8: Train Loss: 0.5218, Train Acc: 0.8116, Val Loss: 0.5274, Val Acc: 0.8232
+Epoch  9: Train Loss: 0.4369, Train Acc: 0.8507, Val Loss: 0.5338, Val Acc: 0.8182
+Epoch 10: Train Loss: 0.4006, Train Acc: 0.8652, Val Loss: 0.5241, Val Acc: 0.8199
+Epoch 11: Train Loss: 0.3558, Train Acc: 0.8770, Val Loss: 0.5337, Val Acc: 0.8215
+Epoch 12: Train Loss: 0.3151, Train Acc: 0.8970, Val Loss: 0.5308, Val Acc: 0.8300
+Epoch 13: Train Loss: 0.2933, Train Acc: 0.9068, Val Loss: 0.5375, Val Acc: 0.8131
+Epoch 14: Train Loss: 0.2770, Train Acc: 0.9123, Val Loss: 0.5344, Val Acc: 0.8350
+Epoch 15: Train Loss: 0.2536, Train Acc: 0.9209, Val Loss: 0.5431, Val Acc: 0.8316
+Epoch 16: Train Loss: 0.2540, Train Acc: 0.9203, Val Loss: 0.5441, Val Acc: 0.8199
+Epoch 17: Train Loss: 0.2281, Train Acc: 0.9310, Val Loss: 0.5480, Val Acc: 0.8249
+Epoch 18: Train Loss: 0.2335, Train Acc: 0.9306, Val Loss: 0.5610, Val Acc: 0.8266
+Epoch 19: Train Loss: 0.2257, Train Acc: 0.9359, Val Loss: 0.5441, Val Acc: 0.8300
+Epoch 20: Train Loss: 0.2111, Train Acc: 0.9390, Val Loss: 0.5525, Val Acc: 0.8215
 
-Best Validation Accuracy: 1.0000
-Test Accuracy: 1.0000
+Best Validation Accuracy: 0.8350
+Test Accuracy: 0.7916

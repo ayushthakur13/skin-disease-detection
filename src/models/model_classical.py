@@ -24,7 +24,7 @@ from src.utils.io_utils import ensure_dir
 def train_classical_models(
     features_path: Path,
     output_dir: Path,
-    quick_run: bool = True,
+    quick_run: bool = False,
     test_size: float = 0.2,
     random_state: int = 42
 ) -> Dict[str, Dict[str, float]]:

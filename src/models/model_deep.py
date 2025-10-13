@@ -148,7 +148,7 @@ def train_resnet50(
     num_epochs: int = 10,
     batch_size: int = 16,
     learning_rate: float = 1e-4,
-    quick_run: bool = True,
+    quick_run: bool = False,
     dataset_name: str = "HAM10000"
 ) -> Dict[str, float]:
     """Train ResNet50 model on skin lesion dataset."""
@@ -181,7 +181,7 @@ def train_resnet50(
     
     # Get quick subset if requested
     if quick_run:
-        dataset = get_quick_subset(full_dataset, n_per_class=20)
+        dataset = get_quick_subset(full_dataset, n_per_class=50)
         print(f"Using quick subset: {len(dataset)} samples")
     else:
         dataset = full_dataset
